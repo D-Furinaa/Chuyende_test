@@ -1,0 +1,8 @@
+   {
+      "name": "nodered-motion-cicd",
+      "version": "1.0.0",
+      "description": "Node-RED Motion Counter (Bai 1) with GitHub Actions CI/CD (Bai 2)",
+      "dependencies": {
+        "node-red-dashboard": "^3.6.5"
+      }
+    }
