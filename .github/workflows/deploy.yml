@@ -1,22 +1,20 @@
 name: Deploy Node-RED Motion Flow to Staging
   
-    on:
+on:
       push:
         branches:
           - main
   
-    jobs:
+jobs:
       deploy-staging:
         name: Deploy flows.json to Staging Server
-        runs-on: ubuntu-latest 
-  
+        runs-on: ubuntu-latest
         steps:
           - name: Checkout repository
             uses: actions/checkout@v4
   
-          - name: Validate flows.json syntax 
-            run: python3 -m json.tool flows.json > /dev/null 
+          - name: Validate flows.json syntax
+            run: python3 -m json.tool flows.json > /dev/null
   
           - name: Deploy flows.json via SCP
-            run: | 
-              scp -o StrictHostKeyChecking=no flows.json user@staging-server:/home/user/.node-red/flows.json 
+            run: scp -o StrictHostKeyChecking=no flows.json user@staging-server:/home/user/.node-red/flows.json
